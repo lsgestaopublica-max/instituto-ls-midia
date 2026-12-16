@@ -18,9 +18,10 @@ const s3 = new S3Client({
   credentials: { accessKeyId: process.env.STORAGE_ACCESS_KEY, secretAccessKey: process.env.STORAGE_SECRET_KEY }
 });
 const safe = (v) => String(v || '').trim();
-app.get('/healthz', async (_req,res) => {
-  try { await pool.query('SELECT 1'); res.json({status:'ok', database:true}); }
-  catch { res.status(503).json({status:'degraded',database:false}); }
+app.get('/healthz', (_req,res) => res.status(200).json({status:'alive'}));
+app.get('/readyz', async (_req,res) => {
+  try { await pool.query('SELECT 1'); res.json({status:'ready',database:true}); }
+  catch { res.status(503).json({status:'not_ready',database:false}); }
 });
 app.get('/api/catalog', async (req,res) => {
   try {
