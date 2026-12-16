@@ -1,0 +1,17 @@
+{
+  "name": "instituto-ls-biblioteca-digital",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.750.0",
+    "@aws-sdk/s3-request-presigner": "^3.750.0",
+    "express": "^4.21.2",
+    "pg": "^8.13.1"
+  }
+}
